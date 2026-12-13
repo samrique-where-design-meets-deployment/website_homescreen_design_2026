@@ -1,0 +1,52 @@
+<div class="site-shell">
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Home, Form and Field"><span class="brand-mark">F<span>·</span>F</span><span>FORM / FIELD<span class="brand-sub">INDEPENDENT DESIGN STUDIO</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="mailto:hello@formandfield.studio">Contact <span class="arrow">↗</span></a></nav>
+    <a class="menu-button" href="#work">INDEX <span>↘</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="about">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> DIGITAL EXPERIENCES · 2026</div>
+        <h1>Good ideas<br>deserve <span>a good</span><br><i>place to live.</i></h1>
+        <p class="hero-description">A collection of twenty distinct homepages, each with its own point of view. Made to explore what happens when content, character, and craft come together.</p>
+        <a class="text-link" href="#work">Explore the collection <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Abstract architectural linework">
+        <div class="art-label art-label-top">F / F&nbsp;&nbsp; STUDY NO. 026</div><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-ring ring-three"></div><div class="art-cross cross-one"></div><div class="art-cross cross-two"></div><div class="art-line line-one"></div><div class="art-line line-two"></div>
+        <div class="art-caption"><span>FORM FOLLOWS FEELING</span><span>FIG. 01 — 20</span></div>
+      </div>
+      <div class="hero-foot"><span>SCROLL TO EXPLORE</span><span>20 HOMEPAGE STUDIES <b>↘</b></span></div>
+    </section>
+
+    <section class="collection" id="work">
+      <div class="section-heading"><div><div class="eyebrow section-eyebrow">A SMALL UNIVERSE OF IDEAS</div><h2>Selected <i>work</i><span class="count">{{ filteredConcepts().length.toString().padStart(2, '0') }}</span></h2></div><div class="section-note">One studio. Twenty different worlds.<br>Find a starting point, then wander.</div></div>
+      <div class="toolbar"><div class="filters" aria-label="Filter concepts">@for (category of categories; track category) { <button class="filter" [class.active]="activeCategory() === category" (click)="activeCategory.set(category)">{{ category }}</button> }</div><label class="search"><span>⌕</span><input aria-label="Search concepts" placeholder="Find a project" [value]="query()" (input)="query.set($any($event.target).value)"><kbd>⌘ K</kbd></label></div>
+
+      <div class="project-grid">
+        @for (concept of filteredConcepts(); track concept.id) {
+          <button class="project-card" type="button" (click)="openPreview(concept)" [style.--paper]="concept.background" [style.--ink]="concept.ink" [style.--accent]="concept.accent">
+            <span class="project-image"><img [src]="concept.image" [alt]="concept.name + ' homepage design screenshot'" loading="lazy"><span class="image-view">OPEN STUDY&nbsp; ↗</span></span>
+            <span class="card-meta"><span><span class="project-name">{{ concept.name }}</span><span class="project-category">{{ concept.category }}</span></span><span class="card-arrow">↗</span></span>
+          </button>
+        } @empty { <div class="empty-state">No projects found. Try another search.</div> }
+      </div>
+      <div class="collection-foot"><span>SHOWING {{ filteredConcepts().length.toString().padStart(2, '0') }} OF 20 STUDIES</span><a href="#top">BACK TO TOP ↑</a></div>
+    </section>
+
+    <section class="closing"><div class="eyebrow">HAVE A GOOD ONE IN MIND?</div><h2>Let's make it<br><i>feel like you.</i></h2><a class="closing-link" href="mailto:hello@formandfield.studio">Tell us what you're thinking <span>↗</span></a><div class="closing-orbit"></div></section>
+  </main>
+
+  <footer class="footer"><a class="footer-brand" href="#top">FORM / FIELD <span>© 2026</span></a><span>INDEPENDENT BY DESIGN.</span><div><a href="mailto:hello@formandfield.studio">EMAIL ↗</a><a href="#work">INSTAGRAM ↗</a></div></footer>
+
+  @if (selected(); as concept) {
+    <div class="preview-overlay" (click)="closePreview()">
+      <section class="preview-panel" role="dialog" aria-modal="true" [attr.aria-label]="concept.name + ' concept preview'" (click)="$event.stopPropagation()" [style.--paper]="concept.background" [style.--ink]="concept.ink" [style.--accent]="concept.accent">
+        <div class="preview-top"><span>HOMEPAGE STUDY&nbsp; / &nbsp;{{ concept.id.toString().padStart(2, '0') }} — 20</span><div class="preview-controls"><button type="button" aria-label="Previous design" (click)="movePreview(-1)">←</button><button type="button" aria-label="Next design" (click)="movePreview(1)">→</button><button type="button" class="close-button" aria-label="Close preview" (click)="closePreview()">CLOSE <span>×</span></button></div></div>
+        <div class="preview-image"><img [src]="concept.image" [alt]="concept.name + ' full homepage design screenshot'"></div>
+        <div class="preview-caption"><div><span>{{ concept.category.toUpperCase() }}&nbsp; / &nbsp;DESIGN STUDY {{ concept.id.toString().padStart(2, '0') }}</span><h2>{{ concept.name }}</h2><p>{{ concept.description }}</p></div><a href="#work" (click)="closePreview()">BACK TO COLLECTION&nbsp; ↗</a></div>
+      </section>
+    </div>
+  }
+</div>
